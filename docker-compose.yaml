@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: weaver
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: amil_root
+      MYSQL_DATABASE: weaver
+      MYSQL_USER: amil_user
+      MYSQL_PASSWORD: amil_password
+    ports:
+      - "3311:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - amil_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: weaver_php
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: amil_user
+      PMA_PASSWORD: amil_password
+    ports:
+      - "8085:80"
+    depends_on:
+      - mysql
+    networks:
+      - amil_network
+
+volumes:
+  mysql_data:
+
+networks:
+  amil_network:
+    driver: bridge
